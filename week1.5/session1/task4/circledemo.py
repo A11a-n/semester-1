@@ -8,3 +8,17 @@
 #  - Creates a Circle object, using the Point object and a value for radius
 #  - Displays the area of the circle
 #  - Displays the perimeter of the circle
+
+from geometry import Point, Circle
+
+x = float(input("Enter the x coordinate of the circle's centre: "))
+y = float(input("Enter the y coordinate of the circle's centre: "))
+
+centre = Point(x, y)
+
+radius = float(input("Enter the radius of the circle: "))
+
+circle = Circle(radius, centre)
+
+print(f"Area: {circle.area():.4f}")
+print(f"Perimeter: {circle.perimeter():.4f}")

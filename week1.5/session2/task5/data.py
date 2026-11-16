@@ -22,22 +22,41 @@ class Dataset:
         Any existing data will be deleted.
         """
 
+        self.data = []
+
+        with open(filename, 'r') as file:
+            for line in file:
+                self.data.append(float(line.strip()))
+
     def __len__(self):
         """
         Returns the size of this Dataset.
         """
+        return len(self.data)
 
     def __getitem__(self, index):
         """
         Returns the value at the specified position in this Dataset.
         """
 
+        return self.data[index]
+
     def mean(self):
         """
         Returns the arithmetic mean of the values in this Dataset.
         """
 
+        return sum(self.data) / len(self.data)
+
     def median(self):
         """
         Returns the median of the values in this Dataset.
         """
+
+        sorted_data = sorted(self.data)
+        middle = len(sorted_data) // 2
+
+        if len(sorted_data) % 2 == 1:
+            return sorted_data[middle]
+        else:
+            return (sorted_data[middle - 1] + sorted_data[middle]) / 2
